@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Recovery"
+  short_description: "Diagnose and verify Codex recovery"
+  default_prompt: "Use $codex-recovery to diagnose this Codex failure and verify recovery from the affected session."
