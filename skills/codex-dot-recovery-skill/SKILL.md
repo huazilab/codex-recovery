@@ -1,9 +1,9 @@
 ---
-name: codex-dot-recovery
+name: codex-dot-recovery-skill
 description: Diagnose Codex and ChatGPT Dot failures, including sign-in or proxy errors, Reconnecting 5/5, unresponsive chats, Windows sandbox setup, and Dot browser control on a connected computer. Verify recovery from the affected client.
 ---
 
-# Codex & Dot Recovery
+# Codex & Dot Recovery Skill
 
 Identify the failing operation, caller, target host and exact surface before changing anything. Analyze each failure separately, even when several appeared together. For sign-in failures on a proxy network or the `Reconnecting... n/m` banner, read [Codex sign-in and model reconnects](references/model-reconnect.md). For Dot, Windows sandbox, chat routing or Computer Use, read [Windows and connected computers](references/windows-and-remote.md).
 
