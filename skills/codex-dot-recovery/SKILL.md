@@ -1,11 +1,11 @@
 ---
-name: codex-recovery
-description: Diagnose and verify recovery from Codex CLI, desktop, and connected-computer failures such as failed tool startup, repeated model reconnects, unresponsive chat reads, Windows sandbox setup, or browser control errors.
+name: codex-dot-recovery
+description: Diagnose Codex and ChatGPT Dot failures, including sign-in or proxy errors, Reconnecting 5/5, unresponsive chats, Windows sandbox setup, and Dot browser control on a connected computer. Verify recovery from the affected client.
 ---
 
-# Codex Recovery
+# Codex & Dot Recovery
 
-Identify the failing operation, caller, target host and exact surface before changing anything. Analyze each failure separately, even when several appeared together. For the `Reconnecting... n/m` banner, read [Codex model reconnects](references/model-reconnect.md). For Windows sandbox, chat-routing or Computer Use details, read [Windows and connected computers](references/windows-and-remote.md).
+Identify the failing operation, caller, target host and exact surface before changing anything. Analyze each failure separately, even when several appeared together. For sign-in failures on a proxy network or the `Reconnecting... n/m` banner, read [Codex sign-in and model reconnects](references/model-reconnect.md). For Dot, Windows sandbox, chat routing or Computer Use, read [Windows and connected computers](references/windows-and-remote.md).
 
 ## Establish a baseline
 

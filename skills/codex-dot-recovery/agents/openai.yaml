@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex & Dot Recovery"
+  short_description: "Diagnose Codex and Dot connection failures"
+  default_prompt: "Use $codex-dot-recovery to diagnose this Codex or Dot failure and verify recovery in the affected client."
