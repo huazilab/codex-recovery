@@ -1,11 +1,11 @@
 ---
 name: codex-recovery
-description: Diagnose and verify recovery from Codex CLI, desktop, and connected-computer failures such as failed tool startup, dropped model streams, unresponsive chat reads, Windows sandbox setup, or browser control errors.
+description: Diagnose and verify recovery from Codex CLI, desktop, and connected-computer failures such as failed tool startup, repeated model reconnects, unresponsive chat reads, Windows sandbox setup, or browser control errors.
 ---
 
 # Codex Recovery
 
-Identify the failing operation, caller, target host and exact surface before changing anything. Analyze each failure separately, even when several appeared together. For Windows sandbox, chat-routing or Computer Use details, read [Windows and connected computers](references/windows-and-remote.md).
+Identify the failing operation, caller, target host and exact surface before changing anything. Analyze each failure separately, even when several appeared together. For the `Reconnecting... n/m` banner, read [Codex model reconnects](references/model-reconnect.md). For Windows sandbox, chat-routing or Computer Use details, read [Windows and connected computers](references/windows-and-remote.md).
 
 ## Establish a baseline
 
@@ -21,9 +21,7 @@ Identify the failing operation, caller, target host and exact surface before cha
 | Repeatable missing endpoint or pipe, invalid config, explicit cancellation, authentication or permission failure, exhausted quota | Stop automatic retries. Verify the relevant dependency, configuration or entitlement. Try again only after evidence of a state change. |
 | A send, mutation or other side-effecting request timed out or disconnected after submission | Check the destination or job status read-only before a resend. Replay only with supported idempotency or reliable evidence the operation did not land. Leave delivery unknown if it cannot be verified. |
 
-For a safe transient probe, start with one attempt plus up to two retries. When each attempt is cheap and still warranted, allow up to **five total attempts**, including the first, under an explicit wall-clock budget or the user's shorter limit. Stop on success, cancellation, a permanent error, the attempt cap or the deadline. Log attempt and outcome. No nested retry loops: when a client already retries, account for that wall time and avoid adding another loop.
-
-Codex's [provider settings](https://learn.chatgpt.com/docs/config-file/config-reference) describe separate default retry counts for provider HTTP and SSE streaming: four and five respectively. These settings govern model transport, and do not prescribe retries for browser control, local tools or chat operations. See [OpenAI rate-limit guidance](https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors) for short-term throttling versus usage limits.
+For a safe transient probe, keep retries within the user's deadline or a small time budget proportional to the operation. Stop on success, cancellation or a permanent error. Account for automatic client retries before issuing another probe. See [OpenAI rate-limit guidance](https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors).
 
 ## Repair and verify
 

@@ -2,7 +2,7 @@
 
 An Agent Skill for diagnosing Codex failures and verifying the fix from the surface that failed. It covers model reconnects, failed tool startup, unresponsive chat queries, and Windows or Dot browser-control problems.
 
-[简体中文](#简体中文) · [Skill instructions](skills/codex-recovery/SKILL.md) · [Windows and Dot guide](skills/codex-recovery/references/windows-and-remote.md)
+[简体中文](#简体中文) · [Skill instructions](skills/codex-recovery/SKILL.md) · [Model reconnect guide](skills/codex-recovery/references/model-reconnect.md) · [Windows and Dot guide](skills/codex-recovery/references/windows-and-remote.md)
 
 ## Try it
 
@@ -15,10 +15,10 @@ $skill-installer install the skill at skills/codex-recovery from xiaofeilovecodi
 Then ask:
 
 ```text
-$codex-recovery Dot can run PowerShell on my Windows PC, but its Edge inventory fails with native pipe error 2. Diagnose it without changing settings and tell me what's verified.
+$codex-recovery Codex signed in, but my first prompt shows Reconnecting... 2/5 before it gets a reply. Check the model transport and tell me whether HTTPS fallback occurred.
 ```
 
-The skill helps you distinguish the Windows command runner, chat routing and browser control with separate probes. It sets a retry budget for transient failures, checks delivery before re-sending a message, and keeps a local success from becoming a false remote recovery claim. It requires no separate runtime or credentials.
+The skill separates sign-in failures from model reconnects and checks whether a WebSocket failure falls back to HTTPS. It also checks delivery before resending a message and uses separate probes for Windows commands, chat routing and Dot browser control. It requires no separate runtime or credentials.
 
 Independent community project. [MIT License](LICENSE).
 
@@ -30,5 +30,5 @@ Codex 排障 Skill，适用于命令启动失败、模型流断开、会话请�
 
 ```text
 $skill-installer 从 xiaofeilovecoding/codex-recovery 安装 skills/codex-recovery
-$codex-recovery Dot 能跑 PowerShell，但在枚举 Edge 前报 os error 2。请只读排查，并标出已验证和待验证的范围。
+$codex-recovery Codex 登录后发首条消息，显示 Reconnecting... 2/5。请只读核对是否是 WebSocket 失败，以及是否回退到 HTTPS。
 ```
